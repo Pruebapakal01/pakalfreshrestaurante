@@ -354,6 +354,6 @@ Personas: ${personas}%0A
 Hora: ${hora}%0A
 Tipo: ${tipo}`;
 
-window.open(`https://wa.me/529851102856?text=${mensaje}`, "_blank");
+window.open(`https://wa.me/529851360504?text=${mensaje}`, "_blank");
 
 });

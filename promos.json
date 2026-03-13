@@ -1,0 +1,17 @@
+{
+  "titulo": "Promociones de la Semana",
+  "promociones": [
+    {
+      "imagen": "img/1000262293",
+      "titulo": "Combo Cochinita + Sopa + Agua",
+      "descripcion": "Precio especial de la semana",
+      "precio": "$220"
+    },
+    {
+      "imagen": "img/1000262293",
+      "titulo": "2x1 en Cafés + Postre Gratis",
+      "descripcion": "Cheesecake o flan de coco",
+      "precio": "2x1"
+    }
+  ]
+}

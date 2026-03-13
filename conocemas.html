@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conoce Más | Pakal Fresh Cuisine</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* Fondo blanco en toda la página excepto el hero */
+        html, body {
+            background: #ffffff !important;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        /* Hero con fondo oscuro (igual que reservaciones) */
+        .conoce-hero {
+            background: #1e2a24 !important;
+            color: white;
+            padding: 140px 20px 100px;
+            text-align: center;
+            min-height: 40vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content {
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        .conoce-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(5rem, 11vw, 9rem);
+            font-weight: 700;
+            margin: 0 0 1rem;
+            line-height: 1;
+            letter-spacing: -1px;
+            text-shadow: 0 6px 20px rgba(0,0,0,0.7);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.5rem, 3.8vw, 2.1rem);
+            font-weight: 300;
+            max-width: 900px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+
+       
+
+        /* Resto de la página */
+        .conoce-section {
+            padding: 100px 0 80px;
+            background: #ffffff;
+        }
+
+        .historia-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+            gap: 60px 40px;
+        }
+
+        .historia-block {
+            background: #fffdf7;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+        }
+
+        .historia-block h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--verde-oscuro);
+            margin-bottom: 1.5rem;
+        }
+
+        .collage-fotos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 60px;
+        }
+
+        .collage-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+            transition: all 0.45s ease;
+        }
+
+        .collage-item:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 50px rgba(44,95,74,0.25);
+        }
+
+        .collage-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .collage-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(85, 94, 88, 0.78);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .collage-item:hover .collage-overlay {
+            opacity: 1;
+        }
+
+        .collage-item:hover img {
+            transform: scale(1.12);
+        }
+
+        .overlay-titulo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .volver-inicio {
+            text-align: center;
+            padding: 80px 0 120px;
+        }
+
+        .btn-volver {
+            background: var(--verde-oscuro);
+            color: white;
+            font-size: 1.5rem;
+            padding: 18px 60px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 12px 35px rgba(44,95,74,0.3);
+            transition: all 0.4s ease;
+        }
+
+        .btn-volver:hover {
+            transform: translateY(-5px);
+            background: #1e4434;
+            box-shadow: 0 18px 45px rgba(44,95,74,0.45);
+        }
+
+        
+    </style>
+</head>
+<body>
+
+    <!-- Botón de regreso superior izquierdo - FIJO -->
+    <a href="index.html" class="btn-regreso-top">
+        <i class="fas fa-arrow-left"></i> Volver
+    </a>
+
+    <section class="conoce-hero">
+        <div class="hero-content">
+            <div class="logo-hero">
+                <a href="index.html">                
+                    <img src="img/logo-pakal.png" alt="Pakal Fresh Cuisine" class="header-logomenu">
+                </a>
+            </div>
+            <h1>CONOCE MÁS</h1>
+            <p class="hero-subtitle">La historia detrás de cada sabor yucateco en Pakal</p>
+        </div>
+    </section>
+
+    <section class="conoce-section">
+        <div class="container">
+            <div class="historia-grid">
+                <div class="historia-block">
+                    <h2>Historia del Restaurante</h2>
+                    <p>Pakal Fresh Cuisine abrió sus puertas en 2021 con una misión muy clara: rescatar y elevar los sabores más auténticos de Yucatán utilizando exclusivamente ingredientes frescos y locales. Ubicados en el corazón de Valladolid, nuestro espacio combina elegancia minimalista con la calidez de un jardín tropical, creando un ambiente perfecto para disfrutar de una experiencia gastronómica inolvidable.</p>
+                    <p>Cada plato cuenta una historia: la de familias de productores que trabajan con pasión, la de recetas transmitidas por generaciones y la de un compromiso profundo con la sostenibilidad y el respeto por la tierra yucateca.</p>
+                </div>
+
+                <div class="historia-block">
+                    <h2>Historia de los Insumos</h2>
+                    <p>Trabajamos mano a mano con pequeños productores de Valladolid y la península de Yucatán. Cada ingrediente —desde el achiote y la chaya hasta el café de Chiapas y la miel de abeja melipona— llega fresco del campo directamente a tu mesa.</p>
+                    <p>Esta conexión directa nos permite garantizar calidad, frescura y trazabilidad. Apoyamos la economía local, promovemos prácticas agrícolas sostenibles y honramos la riqueza natural y cultural de nuestra región en cada bocado.</p>
+                </div>
+            </div>
+
+            <div class="collage-fotos">
+                <div class="collage-item">
+                    <img src="img/mixtologia/IMG_4148.JPG" alt="Interior Pakal" loading="lazy">
+                    <div class="collage-overlay">
+                        <div class="overlay-titulo">Nuestro espacio</div>
+                        <p>Elegancia y naturaleza en armonía</p>
+                    </div>
+                </div>
+
+                <div class="collage-item">
+                    <img src="img/mixtologia/IMG_4148.JPG" alt="Productores locales" loading="lazy">
+                    <div class="collage-overlay">
+                        <div class="overlay-titulo">Productores aliados</div>
+                        <p>De la milpa a tu mesa</p>
+                    </div>
+                </div>
+
+                <div class="collage-item">
+                    <img src="img/mixtologia/IMG_4153.JPG" alt="Ingredientes frescos" loading="lazy">
+                    <div class="collage-overlay">
+                        <div class="overlay-titulo">Ingredientes del día</div>
+                        <p>Frescura y origen garantizado</p>
+                    </div>
+                </div>
+
+                <div class="collage-item">
+                    <img src="img/mixtologia/IMG_4153.JPG" alt="Equipo Pakal" loading="lazy">
+                    <div class="collage-overlay">
+                        <div class="overlay-titulo">Nuestro equipo</div>
+                        <p>Pasión por la tradición yucateca</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="volver-inicio">
+        <a href="index.html" class="btn-volver">
+            <i class="fas fa-home"></i> Volver al Inicio
+        </a>
+    </div>
+
+     <footer>
+    <div class="container text-center">
+        <p>© <span id="year"></span> Pakal Fresh Cuisine • Valladolid, Yucatán, México</p>
+        <p>Con amor por la cocina local</p>
+        <div >
+            <br>
+            <p class="footer-links mt-3">
+                    <i class="fas fa-clock"></i> 
+                    Horario :<br>
+                    Miércoles a Lunes: 7:00 am - 10:00 pm<br>
+                    Martes: 7:00 am - 3:00 pm
+                </p>
+                <br>
+        </div>
+
+        <!-- Enlace pequeño debajo del footer -->
+        <div class="footer-links mt-3">
+            <a href="politica-privacidad.html" target="_blank" class="footer-link-small">
+                Política de Privacidad
+            </a>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

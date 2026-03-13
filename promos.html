@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+   
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promociones del Día | Pakal Fresh Cuisine</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">  <!-- tu archivo principal -->
+
+    
+    <!-- Si ya tienes styles.css en la raíz, puedes usar esto en vez del <style> de abajo -->
+    <!-- <link rel="stylesheet" href="styles.css"> -->
+
+    <style>
+        :root {
+            --verde-pastel: #A8D5BA;
+            --verde-oscuro: #2C5F4A;
+            --gris-claro: #F8F9FA;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fffaf0 0%, #fff0e6 100%);
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .promociones-section {
+            padding: 80px 0 120px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .promocion-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(44, 95, 74, 0.18);
+            animation: fadeInUp 1s ease-out;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .promocion-header {
+            background: var(--verde-oscuro);
+            color: white;
+            padding: 50px 40px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .badge-destacado {
+            position: absolute;
+            top: 25px;
+            right: 30px;
+            background: #ff4d4d;
+            color: white;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(255,77,77,0.4);
+            animation: pulse 2s infinite;
+        }
+
+        .promocion-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .promo-icon {
+            color: #ffd700;
+            margin-right: 15px;
+            animation: beat 1.5s infinite;
+        }
+
+        .promocion-fecha {
+            font-size: 1.4rem;
+            opacity: 0.9;
+        }
+
+        .promocion-contenido {
+            padding: 50px 40px;
+        }
+
+        .promo-item {
+            margin-bottom: 35px;
+            padding: 30px;
+            border-radius: 16px;
+            background: #f9f9f9;
+            border: 1px solid #eee;
+        }
+
+        .promo-item.destacado {
+            background: #fff5e6;
+            border-color: #ffd700;
+            box-shadow: 0 10px 30px rgba(255,215,0,0.2);
+        }
+
+        .promo-platillo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--verde-oscuro);
+            margin-bottom: 1rem;
+        }
+
+        .promo-descripcion {
+            color: #555;
+            font-size: 1.15rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .precio-promo {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .precio-original {
+            font-size: 1.5rem;
+            text-decoration: line-through;
+            color: #999;
+        }
+
+        .precio-descuento {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #e63946;
+        }
+
+        .ahorro {
+            background: #ffd700;
+            color: #333;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .promocion-cta {
+            padding: 0 40px 50px;
+            text-align: center;
+        }
+
+        .btn-promocion {
+            background: #25D366;
+            color: white;
+            font-size: 1.5rem;
+            padding: 20px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 12px 35px rgba(37,211,102,0.35);
+            transition: all 0.3s ease;
+        }
+
+        .btn-promocion:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 18px 45px rgba(37,211,102,0.5);
+        }
+
+        .promocion-condiciones {
+            text-align: center;
+            font-size: 0.95rem;
+            color: #777;
+            margin-top: 2rem;
+        }
+
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.25); }
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .promocion-card { border-radius: 16px; }
+            .promocion-header { padding: 40px 25px 30px; }
+            .promocion-title { font-size: 2.8rem; }
+            .promocion-contenido { padding: 40px 25px; }
+            .promo-item { padding: 25px; }
+            .btn-promocion { font-size: 1.3rem; padding: 16px 40px; }
+            .precio-descuento { font-size: 2.2rem; }
+        }
+
+        @media (max-width: 576px) {
+            .precio-promo { justify-content: center; flex-direction: column; align-items: center; }
+            .precio-descuento { font-size: 2.8rem; }
+        }
+
+                .badge-marzo{
+            position: absolute;
+            top: 80px;
+            left: 50px;
+            background: #6c63ff;
+            color: white;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(108,99,255,0.4);
+            transition: all 0.3s ease;
+        }
+
+        .badge-marzo:hover{
+            transform: scale(1.1);
+        }
+
+
+    </style>
+</head>
+<body>
+     <!-- Botón de regreso superior izquierdo - FIJO -->
+    <a href="index.html" class="btn-regreso-top">
+        <i class="fas fa-arrow-left"></i> Volver
+    </a>
+
+    <section class="promociones-section">
+        <div class="container">
+            <div class="promocion-card">
+                <div class="promocion-header">
+                    <div class="promo-container">
+                <a href="index.html" class="promo-link">
+                    <img src="img/logo-pakal.png" alt="Pakal Fresh Cuisine" class="header-promo">
+                </a>
+            </div>
+                    <div class="badge-destacado">¡Oferta Exclusiva Hoy!</div>
+                    <h2 class="promocion-title">
+                    <a href="#marzo" class="badge-marzo">Noches de Marzo</a>
+
+                        <img src="img/iconpakal.png" alt="Icono Pakal" class="promo-icon">
+                        Promociones del Día
+                    </h2>
+                    <p class="promocion-fecha">Válida solo hoy • <span id="fecha-actual"></span></p>
+                <p class="promocion-horario">
+                    <i class="fas fa-clock"></i> 
+                    Horario :<br>
+                    Miércoles a Lunes: 7:00 am - 10:00 pm<br>
+                    Martes: 7:00 am - 3:00 pm
+                </p>
+            </div>
+
+                <div class="promocion-contenido">
+                  <div class="promo-item">
+                    <!-- Imagen principal en la parte superior -->
+                    <div class="promo-image">
+                        <img src="img/promociones/lunes.jpg" alt="Promo Cochinita Pibil + Sopa de Lima">
+                    </div>
+                    <div class="promo-content">
+                        <h2 class="promo-platillo">Cochinita Pibil + Sopa de Lima + Agua Fresca</h2>
+                        <p class="promo-descripcion">Combo completo con ingredientes 100% locales y receta tradicional yucateca</p>
+                        
+                        <div class="precio-promo">
+                             <a href="https://wa.me/529851360504?text=Hola%20quiero%20mas%20informacion%20sobre%20la%20promocion%20del%20Lunes!" target="_blank" class="btn-primary hero-btn">
+                                <i class="fab fa-whatsapp"></i> ¡Reserva ahora!
+                                <br>
+                            </a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+
+                            <span class="precio-original">$320</span>
+                            <span class="precio-descuento">$220</span>
+                            <span class="ahorro">¡Ahorra $100!</span>
+                        </div>
+                    </div>
+                </div>
+
+                    <div class="promo-item destacado">
+                        <div class="promo-image">
+                        <img src="img/promociones/miercoles.jpg" alt="Promo Cochinita Pibil + Sopa de Lima">
+                    </div>
+                        <h3 class="promo-platillo">2x1 en Cafés de Especialidad + Postre del Día</h3>
+                        <p class="promo-descripcion">Pide dos cafés artesanales y llévate el postre gratis (cheesecake de maracuyá o flan de coco)</p>
+                        <div class="precio-promo">
+                             <a href="https://wa.me/529851360504?text=Hola%20quiero%20mas%20informacion%20sobre%20la%20promocion%20del%20Miércoles!" target="_blank" class="btn-primary hero-btn">
+                                <i class="fab fa-whatsapp"></i> ¡Reserva ahora!
+                                <br>
+                            </a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+
+                            <span class="precio-descuento">2x1</span>
+                            <span class="ahorro">¡Solo hoy!</span>
+                        </div>
+                    </div>
+
+                    <div class="promo-item">
+                    <!-- Imagen principal en la parte superior -->
+                    <div class="promo-image">
+                        <img src="img/promociones/jueves.jpg" alt="Promo Cochinita Pibil + Sopa de Lima">
+                    </div>
+                    <div class="promo-content">
+                        <h2 class="promo-platillo">Cochinita Pibil + Sopa de Lima + Agua Fresca</h2>
+                        <p class="promo-descripcion">Combo completo con ingredientes 100% locales y receta tradicional yucateca</p>
+                        
+                        <div class="precio-promo">
+
+                            <div class="precio-promo">
+                             <a href="https://wa.me/529851360504?text=Hola%20quiero%20mas%20informacion%20sobre%20la%20promocion%20del%20Jueves!" target="_blank" class="btn-primary hero-btn">
+                                <i class="fab fa-whatsapp"></i> ¡Reserva ahora!
+                                <br>
+                            </a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+
+                            <span class="precio-original">$320</span>
+                            <span class="precio-descuento">$220</span>
+                            <span class="ahorro">¡Ahorra $100!</span>
+                        </div>
+                    </div>
+
+                    <div class="promo-item">
+                    <!-- Imagen principal en la parte superior -->
+                    <div class="promo-image">
+                        <img src="img/promociones/viernes.jpg" alt="Promo Cochinita Pibil + Sopa de Lima">
+                    </div>
+                    <div class="promo-content">
+                        <h2 class="promo-platillo">Cochinita Pibil + Sopa de Lima + Agua Fresca</h2>
+                        <p class="promo-descripcion">Combo completo con ingredientes 100% locales y receta tradicional yucateca</p>
+                        
+                        <div class="precio-promo">
+                            
+                            <div class="precio-promo">
+                             <a href="https://wa.me/529851360504?text=Hola%20quiero%20mas%20informacion%20sobre%20la%20promocion%20del%20Viernes!" target="_blank" class="btn-primary hero-btn">
+                                <i class="fab fa-whatsapp"></i> ¡Reserva ahora!
+                                <br>
+                            </a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+
+                            <span class="precio-original">$320</span>
+                            <span class="precio-descuento">$220</span>
+                            <span class="ahorro">¡Ahorra $100!</span>
+                        </div>
+                    </div>
+
+                    <div class="promo-item">
+                    <!-- Imagen principal en la parte superior -->
+                    <div class="promo-image">
+                        <img src="img/promociones/sabado.jpg" alt="Promo Cochinita Pibil + Sopa de Lima">
+                    </div>
+                    <div class="promo-content">
+                        <h2 class="promo-platillo">Cochinita Pibil + Sopa de Lima + Agua Fresca</h2>
+                        <p class="promo-descripcion">Combo completo con ingredientes 100% locales y receta tradicional yucateca</p>
+                        
+                        <div class="precio-promo">
+                             <a href="https://wa.me/529851360504?text=Hola%20quiero%20mas%20informacion%20sobre%20la%20promocion%20del%20Sábado!" target="_blank" class="btn-primary hero-btn">
+                                <i class="fab fa-whatsapp"></i> ¡Reserva ahora!
+                                <br>
+                            </a>
+                            <a href=""></a>
+                            
+                            <span class="precio-original">$320</span>
+                            <span class="precio-descuento">$220</span>
+                            <span class="ahorro">¡Ahorra $100!</span>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="marzo" class="promociones-section">
+        <div class="container">
+            <div class="promocion-card">
+
+                <div class="promocion-header">
+                    <h2 class="promocion-title">Noches de Marzo</h2>
+                    <p class="promocion-fecha">Promociones especiales para cerrar tu noche</p>
+                </div>
+
+                <div class="promo-item">
+                    <div class="promo-image">
+                        <img src="img/promociones/fin-de1.jpg" alt="Promo Cochinita Pibil + Sopa de Lima">
+                    </div>
+                    <div class="promo-content">
+                        <h2 class="promo-platillo">Cochinita Pibil + Sopa de Lima + Agua Fresca</h2>
+                        <p class="promo-descripcion">Combo completo con ingredientes 100% locales y receta tradicional yucateca</p>
+                        
+                        <div class="precio-promo">
+                             <a href="https://wa.me/529851360504?text=Hola%20quiero%20informacion%20sobre%20los%20Noches%20de%20Marzo!" target="_blank" class="btn-primary hero-btn">
+                                <i class="fab fa-whatsapp"></i> ¡Reserva ahora!
+                                <br>
+                            </a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+
+                            <span class="precio-original">$320</span>
+                            <span class="precio-descuento">$220</span>
+                            <span class="ahorro">¡Ahorra $100!</span>
+                        </div>
+                    </div>
+
+                    <div class="promo-item">
+                    <div class="promo-image">
+                        <img src="img/promociones/fin-de2.jpg" alt="Promo Cochinita Pibil + Sopa de Lima">
+                    </div>
+                    <div class="promo-content">
+                        <h2 class="promo-platillo">Cochinita Pibil + Sopa de Lima + Agua Fresca</h2>
+                        <p class="promo-descripcion">Combo completo con ingredientes 100% locales y receta tradicional yucateca</p>
+                        
+                        <div class="precio-promo">
+                            <div class="precio-promo">
+                             <a href="https://wa.me/529851360504?text=Hola%20quiero%20informacion%20sobre%20los%20Noches%20de%20Marzo!" target="_blank" class="btn-primary hero-btn">
+                                <i class="fab fa-whatsapp"></i> ¡Reserva ahora!
+                                <br>
+                            </a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+
+                            <span class="precio-original">$320</span>
+                            <span class="precio-descuento">$220</span>
+                            <span class="ahorro">¡Ahorra $100!</span>
+                        </div>
+                    </div>
+
+                    <div class="promo-item">
+                    <div class="promo-image">
+                        <img src="img/promociones/fin-de3.jpg" alt="Promo Cochinita Pibil + Sopa de Lima">
+                    </div>
+                    <div class="promo-content">
+                        <h2 class="promo-platillo">Cochinita Pibil + Sopa de Lima + Agua Fresca</h2>
+                        <p class="promo-descripcion">Combo completo con ingredientes 100% locales y receta tradicional yucateca</p>
+                        
+                        <div class="precio-promo">
+                            <div class="precio-promo">
+                             <a href="https://wa.me/529851360504?text=Hola%20quiero%20informacion%20sobre%20los%20Noches%20de%20Marzo!" target="_blank" class="btn-primary hero-btn">
+                                <i class="fab fa-whatsapp"></i> ¡Reserva ahora!
+                                <br>
+                            </a>
+                            <a href=""></a>
+                            <a href=""></a>
+                            <a href=""></a>
+
+                            <span class="precio-original">$320</span>
+                            <span class="precio-descuento">$220</span>
+                            <span class="ahorro">¡Ahorra $100!</span>
+                        </div>
+                    </div>
+
+                </div>
+                        <div class="promocion-condiciones">
+                        *Válido solo para consumo en el lugar • No acumulable con otras promociones • Sujeto a disponibilidad
+                    </div>
+                    <br>
+                    <div class="promocion-cta">
+                    <a href="https://wa.me/529851360504?text=Hola%20Pakal%21%20Quiero%20reservar%20la%20promoción%20del%20día" 
+                       target="_blank" 
+                       class="btn-promocion">
+                        <i class="fab fa-whatsapp"></i> Reservar Ahora por WhatsApp
+                    </a>
+            </div>
+        </div>
+    </section>
+
+    
+   <!-- CONTACTO -->
+<section id="contacto" class="section">
+    <div class="container">
+        <h2 class="section-title">Contáctanos y Visítanos</h2>
+        
+        <div class="social-icons">
+
+            <!-- Google Maps -->
+            <a href="https://maps.app.goo.gl/fSgHvShhJei4Q5GeA"
+               target="_blank"
+               class="social-circle"
+               title="Cómo llegar - Google Maps">
+                <img src="img/icon/google.svg" 
+                     alt="Google Maps"
+                     width="26"
+                     height="26">
+            </a>
+
+            <!-- Tripadvisor -->
+            <a href="https://www.tripadvisor.com.mx/Restaurant_Review-g499453-d24900635-Reviews-Pak_al_Restaurante_Cafe-Valladolid_Yucatan_Peninsula.html?m=69573"
+               target="_blank"
+               class="social-circle"
+               title="Ver en Tripadvisor">
+                <img src="img/icon/tripadvisor.svg" 
+                     alt="Tripadvisor"
+                     width="26"
+                     height="26">
+            </a>
+
+            <!-- WhatsApp -->
+            <a href="https://wa.me/529851360504"
+               target="_blank"
+               class="social-circle"
+               title="Enviar WhatsApp">
+                <img src="img/icon/whatsapp.svg" 
+                     alt="WhatsApp"
+                     width="26"
+                     height="26">
+            </a>
+
+            <!-- Facebook -->
+            <a href="https://www.facebook.com/Pakalrestaurante/"
+               target="_blank"
+               class="social-circle"
+               title="Facebook">
+                <img src="img/icon/facebook.svg" 
+                     alt="Facebook"
+                     width="26"
+                     height="26">
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/pakal_restaurante/"
+               target="_blank"
+               class="social-circle"
+               title="Instagram">
+                <img src="img/icon/instagram.svg" 
+                     alt="Instagram"
+                     width="26"
+                     height="26">
+            </a>
+
+        </div>
+    </div>
+</section>
+    <footer>
+    <div class="container text-center">
+        <p>© <span id="year"></span> Pakal Fresh Cuisine • Valladolid, Yucatán, México</p>
+        <p>Con amor por la cocina local</p>
+        <div >
+            <br>
+            <p class="footer-links mt-3">
+                    <i class="fas fa-clock"></i> 
+                    Horario :<br>
+                    Miércoles a Lunes: 7:00 am - 10:00 pm<br>
+                    Martes: 7:00 am - 3:00 pm
+                </p>
+                <br>
+        </div>
+
+        <!-- Enlace pequeño debajo del footer -->
+        <div class="footer-links mt-3">
+            <a href="politica-privacidad.html" target="_blank" class="footer-link-small">
+                Política de Privacidad
+            </a>
+        </div>
+    </div>
+</footer>
+
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <a href="https://wa.me/529851360504?text=Hola%20Pakal%20Fresh%20Cuisine" target="_blank" class="wa-flotante" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- BOTÓN VOLVER ARRIBA -->
+     <br>
+    <button class="btn-arriba" id="btnArriba" aria-label="Volver arriba">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <!-- Script propio -->
+    <script src="script.js"></script>
+
+    <!-- Fecha actual en JS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const fechaSpan = document.getElementById('fecha-actual');
+            const hoy = new Date().toLocaleDateString('es-MX', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            fechaSpan.textContent = hoy.charAt(0).toUpperCase() + hoy.slice(1);
+        });
+    </script>
+
+</body>
+</html>
